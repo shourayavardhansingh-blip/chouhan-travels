@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.old
+*.backup
+*.bak
+*.db
+*.sqlite
+venv
+.venv
+__pycache__
+*.log
