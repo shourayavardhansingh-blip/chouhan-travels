@@ -7,7 +7,7 @@ import { HotelCard } from "@/components/ui/HotelCard";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { MotionWrapper } from "@/components/motion/MotionWrapper";
-import { HeroCinematicVisual } from "@/components/ui/HeroCinematicVisual";
+import { HeroSlideshow } from "@/components/ui/HeroSlideshow";
 import { CarouselContainer } from "@/components/ui/CarouselContainer";
 import { showPlaceholders } from "@/env";
 import {
@@ -33,8 +33,8 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen bg-haveli text-indigo selection:bg-gold selection:text-indigo">
       {/* 1. CINEMATIC EDITORIAL HERO SECTION */}
       <section className="relative flex items-center justify-center overflow-x-clip px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 bg-[#0A111A] text-marble border-b border-[#202D3B]">
-        {/* Layered Twilight Skyline Visual Artwork & Sunset Horizon */}
-        <HeroCinematicVisual />
+        {/* Full-bleed Photo Background Slideshow */}
+        <HeroSlideshow />
 
         <div className="relative max-w-4xl mx-auto text-center space-y-5 sm:space-y-6 z-10 w-full">
           {/* Subtle Royal Brand Badge */}
