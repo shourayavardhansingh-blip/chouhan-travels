@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { Tour, TravelCurrency } from "@/types/content";
 import { useCurrency } from "@/context/CurrencyContext";
+import { getPriceForCurrency } from "@/data/tourPricing";
+import { siteConfig } from "@/data/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import {
@@ -25,10 +27,10 @@ interface StickyBookingCardProps {
 }
 
 export function StickyBookingCard({ tour }: StickyBookingCardProps) {
-  const { currency, setCurrency, convertPrice, formatPrice } = useCurrency();
+  const { currency, setCurrency, formatPrice } = useCurrency();
 
-  const convertedAmount = convertPrice(tour.fromPrice.USD, currency);
-  const formattedPriceWithSymbol = formatPrice(convertedAmount, currency);
+  const exactAmount = getPriceForCurrency(tour.fromPrice, currency);
+  const formattedPriceWithSymbol = formatPrice(exactAmount, currency);
 
   return (
     <div className="sticky top-28 bg-marble rounded-palace-lg border-2 border-gold/40 shadow-palace-lg p-6 space-y-6">
@@ -41,7 +43,7 @@ export function StickyBookingCard({ tour }: StickyBookingCardProps) {
 
           {/* Currency Toggle Buttons */}
           <div className="flex items-center gap-1 bg-haveli p-0.5 rounded-palace border border-jali/60">
-            {(["USD", "EUR", "GBP", "INR"] as TravelCurrency[]).map((c) => (
+            {(["INR", "USD", "EUR", "GBP"] as TravelCurrency[]).map((c) => (
               <button
                 key={c}
                 type="button"
@@ -66,7 +68,7 @@ export function StickyBookingCard({ tour }: StickyBookingCardProps) {
             <span className="text-3xl sm:text-4xl font-serif text-indigo font-bold tracking-tight">
               {formattedPriceWithSymbol}
             </span>
-            <span className="text-xs text-charcoal/80 font-sans">per person</span>
+            <span className="text-xs text-charcoal/80 font-sans">Per Person – Twin Sharing</span>
           </div>
 
           <p className="text-[10px] text-charcoal/60 italic leading-tight pt-1">
@@ -74,7 +76,6 @@ export function StickyBookingCard({ tour }: StickyBookingCardProps) {
           </p>
 
           <p className="text-[11px] text-charcoal/80 font-sans leading-tight pt-1.5">
-            {showPlaceholders && tour.isPlaceholderPricing ? "[PLACEHOLDER] " : ""}
             {tour.pricingNote || "Based on twin-share in premier palace suites."}
           </p>
         </div>
@@ -149,21 +150,21 @@ export function StickyBookingCard({ tour }: StickyBookingCardProps) {
         </span>
         <div className="flex items-center justify-center gap-4 text-xs font-sans">
           <a
-            href="https://wa.me/919829000000?text=Inquiry%20for%20tour"
+            href={`${siteConfig.whatsappLink}?text=Inquiry%20for%20tour`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 text-emerald-700 hover:underline font-semibold"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>WhatsApp Direct</span>
+            <span>WhatsApp</span>
           </a>
           <span className="text-charcoal/40">&bull;</span>
           <a
-            href="tel:+18005550199"
+            href={`tel:${siteConfig.phoneTel}`}
             className="flex items-center gap-1 text-indigo hover:text-gold-dark font-semibold"
           >
             <Phone className="w-3.5 h-3.5" />
-            <span>+1 (800) 555-0199</span>
+            <span>{siteConfig.phoneDisplay}</span>
           </a>
         </div>
       </div>

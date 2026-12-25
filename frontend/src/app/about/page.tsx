@@ -75,7 +75,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-serif text-xl text-indigo font-medium">The Purity Standard</h3>
             <p className="text-xs text-charcoal font-sans leading-relaxed">
-              Total peace of mind. Medically audited dining partners, guaranteed sealed mineral water, executive vehicle sanitation, and direct doctor-on-call protocols in every city.
+              Total peace of mind. Vetted dining partners, bottled drinking water in vehicles, clean air-conditioned transport, and support via phone and WhatsApp in every city.
             </p>
           </div>
 
@@ -117,7 +117,6 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="font-serif text-base text-indigo font-semibold">
-                    {showPlaceholders ? "[PLACEHOLDER] " : ""}
                     {member.name}
                   </h3>
                   <span className="text-[11px] text-gold-dark font-medium block">

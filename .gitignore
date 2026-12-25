@@ -14,3 +14,9 @@ venv
 .venv
 __pycache__
 *.log
+.vercel
+.DS_Store
+test-results/
+playwright-report/
+.vercel/
+.DS_Store

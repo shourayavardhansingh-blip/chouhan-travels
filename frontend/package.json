@@ -2,6 +2,7 @@
   "name": "chouhan-travels",
   "version": "1.0.0",
   "private": true,
+  "author": "Chouhan Travels",
   "description": "Ultra-luxury tour operator platform for Chouhan Travels (Golden Triangle & Rajasthan)",
   "scripts": {
     "dev": "next dev -p 3001",

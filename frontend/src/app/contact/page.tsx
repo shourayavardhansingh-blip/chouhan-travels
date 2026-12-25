@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/data/siteConfig";
 import { Phone, Mail, MessageCircle, Clock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -20,7 +21,8 @@ export default function ContactPage() {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: "Contact & Specialist Concierge" },
+              // REVIEW: confirm service hours with owner
+              { label: "Contact & Trip Support" },
             ]}
           />
 
@@ -57,7 +59,7 @@ export default function ContactPage() {
               </p>
             </div>
             <a
-              href="https://wa.me/919829000000?text=Hello%20Chouhan%20Travels,%20I%20would%20like%20to%20inquire%20about%20a%20private%20journey"
+              href={`${siteConfig.whatsappLink}?text=Hello%20Chouhan%20Travels,%20I%20would%20like%20to%20inquire%20about%20a%20private%20journey`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -67,23 +69,23 @@ export default function ContactPage() {
             </a>
           </div>
 
-          {/* Toll-Free Phone */}
+          {/* Direct Phone & Email */}
           <div className="p-8 rounded-palace-lg bg-marble border-2 border-gold/40 shadow-palace-sm space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center">
                 <Phone className="w-6 h-6" />
               </div>
-              <h3 className="text-2xl font-serif text-indigo">Toll-Free Phone</h3>
+              <h3 className="text-2xl font-serif text-indigo">Direct Phone &amp; Email</h3>
               <p className="text-xs text-charcoal font-sans leading-relaxed">
-                Toll-free specialist lines for North American and European travelers with scheduled callbacks.
+                Connect directly with our senior travel curators for custom private routes and booking enquiries.
               </p>
               <div className="space-y-1 text-xs font-sans text-indigo font-semibold pt-1">
-                <div>US &amp; Canada: +1 (800) 555-0199</div>
-                <div>United Kingdom: +44 20 7946 0991</div>
-                <div>India Direct: +91 98290 00000</div>
+                <div>Phone: {siteConfig.phoneDisplay}</div>
+                <div>WhatsApp: {siteConfig.whatsapp}</div>
+                <div>Email: {siteConfig.email}</div>
               </div>
             </div>
-            <a href="tel:+18005550199">
+            <a href={`tel:${siteConfig.phoneTel}`}>
               <Button variant="outline" size="md" className="w-full font-semibold text-indigo">
                 Call Concierge Desk
               </Button>
@@ -127,16 +129,16 @@ export default function ContactPage() {
                 <span className="font-serif text-base">New Delhi Diplomatic Office</span>
               </div>
               <p>Chouhan Travels Ground Logistics, Diplomatic Enclave, Chanakyapuri, New Delhi 110021</p>
-              <p className="text-[11px] text-charcoal/70">Oversees T3 airport tarmac VIP protocols, Embassy liaison, and Delhi/Agra fleet dispatch.</p>
+              <p className="text-[11px] text-charcoal/70">Oversees airport transfers, guest logistics, and Delhi/Agra fleet coordination.</p>
             </div>
 
             <div className="p-5 rounded-palace bg-haveli border border-jali/50 space-y-2">
               <div className="flex items-center gap-2 text-indigo font-semibold">
                 <MapPin className="w-4 h-4 text-gold-dark" />
-                <span className="font-serif text-base">Jaipur Royal Heritage Office</span>
+                <span className="font-serif text-base">Jodhpur Royal Heritage Headquarters</span>
               </div>
-              <p>Chouhan Travels Headquarters, C-Scheme, Ashok Nagar, Jaipur, Rajasthan 302001</p>
-              <p className="text-[11px] text-charcoal/70">Oversees palace hotel allocations, Rajasthan private chauffeur fleet, and 24/7 guest helpline.</p>
+              <p>Chouhan Travels Headquarters, {siteConfig.address.headOffice}</p>
+              <p className="text-[11px] text-charcoal/70">Oversees palace hotel allocations, private fleet dispatch, and direct guest concierge.</p>
             </div>
           </div>
         </div>

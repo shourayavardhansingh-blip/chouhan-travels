@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { TOURS } from "@/data/seedData";
+import { useCurrency } from "@/context/CurrencyContext";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TourFilters } from "@/components/tours/TourFilters";
 import { ActiveFilterPills } from "@/components/tours/ActiveFilterPills";
@@ -13,6 +14,7 @@ import { Compass, Sparkles, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Tour } from "@/types/content";
 
 export default function ToursClient() {
+  const { currency } = useCurrency();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -111,10 +113,10 @@ export default function ToursClient() {
         return b.durationDays - a.durationDays;
       }
       if (sortBy === "price-asc") {
-        return a.fromPrice.USD - b.fromPrice.USD;
+        return a.fromPrice[currency] - b.fromPrice[currency];
       }
       if (sortBy === "price-desc") {
-        return b.fromPrice.USD - a.fromPrice.USD;
+        return b.fromPrice[currency] - a.fromPrice[currency];
       }
       // default: "featured" -> featured items first, then original order
       if (a.isFeatured && !b.isFeatured) return -1;
@@ -128,6 +130,7 @@ export default function ToursClient() {
     selectedTheme,
     selectedPace,
     sortBy,
+    currency,
   ]);
 
   return (
@@ -154,7 +157,7 @@ export default function ToursClient() {
             </h1>
 
             <p className="text-xs sm:text-base text-marble/85 font-sans leading-relaxed font-light">
-              Every circuit is conducted as a private party journey with dedicated luxury cruisers, private historians, and reserved suites at Oberoi, Taj, SUJÁN, and heritage palaces.
+              Every circuit is conducted as a private party journey with comfortable private vehicles, private historians, and reserved suites at Oberoi, Taj, SUJÁN, and heritage palaces.
             </p>
           </div>
 
@@ -236,24 +239,14 @@ export default function ToursClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-5 rounded-palace bg-white/5 border border-white/10 space-y-2">
-              <ShieldCheck className="w-5 h-5 text-gold" />
-              <h3 className="text-sm font-serif text-marble font-semibold">
-                T3 VIP Airport Arrival
-              </h3>
-              <p className="text-xs text-marble/75 leading-relaxed font-sans">
-                Tarmac aerobridge meet and greet, fast-track customs assistance, and baggage management.
-              </p>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-5 rounded-palace bg-white/5 border border-white/10 space-y-2">
               <CheckCircle2 className="w-5 h-5 text-gold" />
               <h3 className="text-sm font-serif text-marble font-semibold">
-                Sanitized Private Cruiser
+                The Purity Standard
               </h3>
               <p className="text-xs text-marble/75 leading-relaxed font-sans">
-                Dedicated luxury vehicle and vetted English-speaking chauffeur throughout your entire itinerary.
+                Unlimited sealed bottled mineral water, vetted hygienic dining partners, and clean private air-conditioned vehicles.
               </p>
             </div>
 
@@ -263,17 +256,17 @@ export default function ToursClient() {
                 Privileged Palace Access
               </h3>
               <p className="text-xs text-marble/75 leading-relaxed font-sans">
-                Private historian escorts, sunrise monument slots, and private dining with noble families.
+                Experienced local guides, sunrise monument visits, and curated heritage dining.
               </p>
             </div>
 
             <div className="p-5 rounded-palace bg-white/5 border border-white/10 space-y-2">
               <Compass className="w-5 h-5 text-gold" />
               <h3 className="text-sm font-serif text-marble font-semibold">
-                24/7 Dedicated Concierge
+                Trip Support
               </h3>
               <p className="text-xs text-marble/75 leading-relaxed font-sans">
-                Direct WhatsApp access to your designated senior travel designer and on-ground doctor on call.
+                Support via phone and WhatsApp during your trip from our dedicated ground team.
               </p>
             </div>
           </div>

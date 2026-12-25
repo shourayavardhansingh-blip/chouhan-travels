@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Shield, Phone, MessageCircle, Mail, MapPin } from "lucide-react";
+import { siteConfig } from "@/data/siteConfig";
 
 export function Footer() {
   return (
@@ -10,10 +11,10 @@ export function Footer() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-2">
             <span className="text-gold font-serif text-lg font-medium block">
-              Sanctuary Arrival Protocol
+              Seamless Arrival Transfers
             </span>
             <p className="text-marble/70 leading-relaxed text-[11px]">
-              [PLACEHOLDER] Tarmac and aerobridge VIP meet-and-assist at Delhi IGI Airport Terminal 3, fast-track customs navigation, and direct palace suite check-ins.
+              Personal airport meet-and-greet on arrival, smooth private transfer to your hotel, and direct palace suite check-ins.
             </p>
           </div>
 
@@ -22,7 +23,8 @@ export function Footer() {
               The Purity Standard
             </span>
             <p className="text-marble/70 leading-relaxed text-[11px]">
-              [PLACEHOLDER] Guaranteed certified sealed glass mineral water, vetted hygienic fine-dining culinary partners, and 24/7 on-call English-fluent private medical concierge.
+              {/* // REVIEW: confirm service hours with owner */}
+              Bottled drinking water in vehicles, vetted fine-dining culinary partners, and support by phone and WhatsApp during your trip.
             </p>
           </div>
 
@@ -31,7 +33,7 @@ export function Footer() {
               Royal Access Keys
             </span>
             <p className="text-marble/70 leading-relaxed text-[11px]">
-              Privileged entry into private royal family courtyards, after-hours museum curations, and remote luxury tented sanctuaries in leopard and tiger country.
+              Privileged entry into private royal family courtyards, curated museum visits, and remote luxury tented sanctuaries in leopard and tiger country.
             </p>
           </div>
 
@@ -40,7 +42,7 @@ export function Footer() {
               Unhurried Pacing
             </span>
             <p className="text-marble/70 leading-relaxed text-[11px]">
-              Thoughtfully spaced multi-night palace stays, private luxury chauffeur cruisers with chilled amenities, and leisurely afternoon high tea.
+              Thoughtfully spaced multi-night palace stays, comfortable private transport with chilled amenities, and leisurely afternoon high tea.
             </p>
           </div>
         </div>
@@ -66,19 +68,25 @@ export function Footer() {
             <div className="space-y-2 pt-2 text-marble/80">
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>Jaipur Head Office: C-Scheme, Jaipur 302001, Rajasthan [PLACEHOLDER]</span>
+                <span>Head Office: {siteConfig.address.headOffice}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>US/UK Specialist: +1 (800) 555-0199 [PLACEHOLDER]</span>
+                <a href={`tel:${siteConfig.phoneTel}`} className="hover:text-gold transition-colors">
+                  Direct: {siteConfig.phoneDisplay}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>concierge@chouhantravels.com</span>
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-gold transition-colors">
+                  {siteConfig.email}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>WhatsApp: +91 98290 00000 [PLACEHOLDER]</span>
+                <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition-colors">
+                  WhatsApp: {siteConfig.whatsapp}
+                </a>
               </div>
             </div>
           </div>
@@ -231,6 +239,11 @@ export function Footer() {
                   Privacy Policy (GDPR / DPDP)
                 </Link>
               </li>
+              <li>
+                <Link href="/photo-credits" className="hover:text-gold transition-colors">
+                  Photo Credits
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -240,14 +253,9 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <div className="flex items-center gap-1.5">
               <Shield className="w-4 h-4 text-gold shrink-0" />
-              <span>[PLACEHOLDER] Approved by Ministry of Tourism, Govt of India</span>
+              <span>Approved by Ministry of Tourism, Govt of India</span>
             </div>
-            <span>•</span>
-            <span>[PLACEHOLDER] IATO Allied Member</span>
-            <span>•</span>
-            <span>[PLACEHOLDER] ASTA Allied Travel Advisor</span>
-            <span>•</span>
-            <span>[PLACEHOLDER] Trustpilot 4.9/5 Rating</span>
+            
           </div>
 
           <div className="text-center md:text-right text-[10px] text-marble/50 space-y-0.5">
@@ -255,7 +263,7 @@ export function Footer() {
               Footprint strictly restricted to Delhi, Agra, Jaipur, and Rajasthan state.
             </p>
             <p>
-              &copy; {new Date().getFullYear()} Chouhan Travels Private Limited. All rights reserved.
+              &copy; {new Date().getFullYear()} Chouhan Travels. All rights reserved.
             </p>
           </div>
         </div>

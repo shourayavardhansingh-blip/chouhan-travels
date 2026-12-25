@@ -65,7 +65,7 @@ export default function WeddingsPage() {
             <ShieldCheck className="w-6 h-6 text-emerald-700" />
             <h3 className="font-serif text-xl text-indigo font-medium">End-to-End Guest Logistics</h3>
             <p className="text-xs text-charcoal font-sans leading-relaxed">
-              Chartered aircraft transfers from Delhi, dedicated executive cruiser fleet for all guests, and on-site hospitality and medical team.
+              Chartered aircraft transfers from Delhi, dedicated executive vehicle fleet for all guests, and on-site hospitality and medical team.
             </p>
           </div>
         </div>

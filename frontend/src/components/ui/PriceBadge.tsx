@@ -3,6 +3,7 @@
 import React from "react";
 import { TravelCurrency } from "@/types/content";
 import { useCurrency } from "@/context/CurrencyContext";
+import { getPriceForCurrency } from "@/data/tourPricing";
 import { cn } from "@/lib/utils";
 
 interface PriceBadgeProps {
@@ -25,11 +26,10 @@ export function PriceBadge({
   className,
   showPrefix = true,
 }: PriceBadgeProps) {
-  const { currency: contextCurrency, convertPrice, formatPrice } = useCurrency();
+  const { currency: contextCurrency, formatPrice } = useCurrency();
   const activeCurrency = currency || contextCurrency;
-  const baseUsd = typeof prices === "number" ? prices : prices.USD;
-  const convertedAmount = convertPrice(baseUsd, activeCurrency);
-  const formattedWithSymbol = formatPrice(convertedAmount, activeCurrency);
+  const exactAmount = getPriceForCurrency(prices, activeCurrency);
+  const formattedWithSymbol = formatPrice(exactAmount, activeCurrency);
 
   return (
     <div className={cn("inline-flex items-baseline gap-1 font-sans", className)}>

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { X, Phone, MessageCircle, Compass, Shield } from "lucide-react";
 import { TravelCurrency } from "@/types/content";
+import { siteConfig } from "@/data/siteConfig";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -130,7 +131,7 @@ export function MobileNav({
               onClick={onClose}
               className="block hover:text-terracotta transition-colors py-1"
             >
-              Contact & VIP Inquiries
+              Contact &amp; Inquiries
             </Link>
           </nav>
 
@@ -140,7 +141,7 @@ export function MobileNav({
               Display Currency
             </span>
             <div className="grid grid-cols-4 gap-2">
-              {(["USD", "EUR", "GBP", "INR"] as TravelCurrency[]).map((c) => (
+              {(["INR", "USD", "EUR", "GBP"] as TravelCurrency[]).map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -161,27 +162,27 @@ export function MobileNav({
           {/* Quick Direct Contacts */}
           <div className="pt-4 border-t border-jali/60 space-y-2.5 text-xs font-sans">
             <a
-              href="https://wa.me/919829000000?text=Hello%20Chouhan%20Travels%2C%20I%20would%20like%20to%20plan%20a%20luxury%20journey"
+              href={`${siteConfig.whatsappLink}?text=Hello%20Chouhan%20Travels%2C%20I%20would%20like%20to%20plan%20a%20luxury%20journey`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 p-2.5 rounded-palace bg-emerald-50 text-emerald-800 border border-emerald-200"
             >
               <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span className="font-medium">Direct WhatsApp Concierge</span>
+              <span className="font-medium">Direct WhatsApp: {siteConfig.whatsapp}</span>
             </a>
             <a
-              href="tel:+18005550199"
+              href={`tel:${siteConfig.phoneTel}`}
               className="flex items-center gap-2 p-2.5 rounded-palace bg-haveli text-indigo border border-jali/60"
             >
               <Phone className="w-4 h-4 text-gold shrink-0" />
-              <span>US/EU Toll-Free: +1 (800) 555-0199 [PLACEHOLDER]</span>
+              <span>Direct Call: {siteConfig.phoneDisplay}</span>
             </a>
           </div>
 
           {/* Trust Footnote */}
           <div className="flex items-center gap-2 text-[10px] text-charcoal/80 pt-2">
             <Shield className="w-3.5 h-3.5 text-sage shrink-0" />
-            <span>[PLACEHOLDER] Ministry of Tourism & IATO Allied Member</span>
+            <span>Ministry of Tourism & IATO Allied Member</span>
           </div>
         </div>
 

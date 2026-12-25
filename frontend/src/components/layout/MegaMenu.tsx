@@ -107,7 +107,7 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 <span>Interactive Route Builder</span>
               </div>
               <p className="text-xs text-charcoal leading-relaxed">
-                Pick your destinations across Delhi, Agra, and Rajasthan. We calculate driving hours, optimal nights, and chauffeur comfort stops.
+                Pick your destinations across Delhi, Agra, and Rajasthan. We calculate driving hours, optimal nights, and recommended comfort stops.
               </p>
               <Link
                 href="/tours/route-builder"
@@ -124,7 +124,7 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 <span>Bespoke Private Journeys</span>
               </div>
               <p className="text-xs text-charcoal leading-relaxed">
-                Connect with our senior Rajasthan travel designers for a custom itinerary matched to your rhythm and preferred palace suites.
+                Connect with our travel design team for a custom itinerary matched to your rhythm and preferred palace hotels.
               </p>
               <Link
                 href="/bespoke-planner"

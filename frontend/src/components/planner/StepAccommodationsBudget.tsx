@@ -40,7 +40,7 @@ const ACCOMMODATION_STYLES = [
 ];
 
 const BUDGET_TIERS = [
-  { id: "$6.5k-$10k", label: "$6,500 – $10,000 pp", desc: "Premier palace rooms, private cruiser & guides" },
+  { id: "$6.5k-$10k", label: "$6,500 – $10,000 pp", desc: "Premier palace rooms, private vehicle & guides" },
   { id: "$10k-$18k", label: "$10,000 – $18,000 pp", desc: "Signature palace suites, luxury tented safaris" },
   { id: "$18k-$35k", label: "$18,000 – $35,000 pp", desc: "Historical royal suites, private pools, dedicated curator" },
   { id: "$35k+", label: "$35,000+ pp (UHNW / Buyout)", desc: "Maharaja Presidential suites, chartered flights" },

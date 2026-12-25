@@ -67,7 +67,8 @@ export default function StaysPage() {
             <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-indigo block">Medically Audited Hygiene</span>
-              <span>Rigorous water filtration audits, private dining safeguards, and doctor-on-call network.</span>
+              {/* // REVIEW: confirm service hours with owner */}
+              <span>Rigorous water standards, vetted dining partners, and support by phone and WhatsApp during your trip.</span>
             </div>
           </div>
         </div>

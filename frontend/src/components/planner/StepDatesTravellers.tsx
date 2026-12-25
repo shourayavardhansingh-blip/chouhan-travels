@@ -19,7 +19,7 @@ interface StepDatesTravellersProps {
 
 const PARTY_TYPES = [
   { id: "Couple", label: "Couple / Romantic", desc: "Private suites, intimate dining, unhurried pacing" },
-  { id: "Solo", label: "Solo Discerning Traveler", desc: "Dedicated specialist guide and private cruiser" },
+  { id: "Solo", label: "Solo Discerning Traveler", desc: "Dedicated specialist guide and private transport" },
   { id: "Family with Children", label: "Family with Children", desc: "Interconnecting suites, engaging heritage workshops" },
   { id: "Friends / Private Group", label: "Friends / Private Party", desc: "Chartered royal haveli wings, celebratory feasts" },
 ];

@@ -93,7 +93,7 @@ export interface ItineraryDay {
     to: string;
     durationHours: number;
     distanceKm: number;
-    comfortNotes: string; // e.g. "Chilled bottled water, Wi-Fi, scenic stop at Abhaneri Stepwell"
+    comfortNotes: string; // e.g. "Chilled bottled water, scenic stop at Abhaneri Stepwell"
   };
 }
 
@@ -130,6 +130,14 @@ export interface Tour {
   }[];
   isFeatured: boolean;
   isPlaceholderPricing: boolean;
+  wildlifeDisclaimer?: string;
+  monumentNotes?: string[];
+  bookingTerms?: {
+    occupancy?: string;
+    validity?: string;
+    taxes?: string;
+    cancellationPolicy?: string;
+  };
 }
 
 export interface RouteStop {

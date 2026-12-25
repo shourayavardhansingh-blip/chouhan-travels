@@ -1,8 +1,12 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
+import fs from "fs";
+import path from "path";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { DESTINATIONS, HOTELS, TOURS } from "@/data/seedData";
+import { getDestinationImage } from "@/data/destinationImages";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { HotelCard } from "@/components/ui/HotelCard";
 import { TourCard } from "@/components/ui/TourCard";
@@ -67,12 +71,50 @@ export default function DestinationDetailPage({ params }: DestinationPageProps) 
       )
   ).slice(0, 3);
 
+  const imageAsset = getDestinationImage(
+    destination.slug,
+    destination.heroImage,
+    destination.name
+  );
+  const heroSrc =
+    destination.heroImage && !destination.heroImage.endsWith(".svg")
+      ? destination.heroImage
+      : imageAsset.src;
+  const isPlaceholderPath = !heroSrc || heroSrc.endsWith(".svg");
+  let hasHeroImage = !isPlaceholderPath;
+  if (hasHeroImage && heroSrc) {
+    try {
+      const fullPath = path.join(process.cwd(), "public", heroSrc);
+      hasHeroImage = fs.existsSync(fullPath);
+    } catch {
+      hasHeroImage = false;
+    }
+  }
+
+  const altText = imageAsset.alt;
+
   return (
     <div className="flex flex-col min-h-screen bg-haveli text-indigo">
       {/* 1. HERO SECTION */}
       <section className="bg-gradient-to-b from-[#0D1520] via-[#1A2534] to-[#2B1B18] text-marble py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#2C3B4E] relative overflow-hidden">
-        {/* Vector Background Skyline Silhouette */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-0" />
+        {hasHeroImage && heroSrc ? (
+          <>
+            <Image
+              src={heroSrc}
+              alt={altText}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            {/* Dual gradient overlay for strict WCAG AA text contrast */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/85 z-[1]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D1520] via-black/40 to-transparent z-[1]" />
+          </>
+        ) : (
+          /* Vector Background Skyline Silhouette */
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-0" />
+        )}
 
         <div className="relative max-w-7xl mx-auto space-y-6 z-10">
           <Breadcrumbs
@@ -189,15 +231,45 @@ export default function DestinationDetailPage({ params }: DestinationPageProps) 
                 0{idx + 1}
               </div>
               <h3 className="text-base sm:text-lg font-serif text-indigo font-medium">
-                {exp}
+                {exp.replace(/\s*\[PLACEHOLDER\]/g, "")}
               </h3>
               <p className="text-xs text-charcoal font-sans leading-relaxed">
-                Conducted with vetted English-speaking specialists, zero crowd friction, and private luxury vehicle transfers.
+                Conducted with vetted specialist guides, unhurried pacing, and private vehicle transfers.
               </p>
             </div>
           ))}
         </div>
       </section>
+
+      {/* GALLERY SECTION (renders only when galleryImages is non-empty) */}
+      {destination.galleryImages && destination.galleryImages.length > 0 && (
+        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
+          <div className="space-y-2 border-b border-jali/60 pb-6">
+            <span className="text-xs uppercase tracking-widest text-gold-dark font-semibold font-sans">
+              Visual Gallery
+            </span>
+            <h2 className="text-3xl font-serif text-indigo">
+              {destination.name} Gallery
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {destination.galleryImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative aspect-[3/2] rounded-palace overflow-hidden shadow-palace-sm"
+              >
+                <Image
+                  src={img}
+                  alt={`${destination.name} gallery image ${idx + 1}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 3. CURATED PALACES & STAYS */}
       {destinationHotels.length > 0 && (
@@ -287,7 +359,7 @@ export default function DestinationDetailPage({ params }: DestinationPageProps) 
             Experience {destination.name} with Chouhan Travels
           </h2>
           <p className="text-sm sm:text-base text-marble/85 font-sans leading-relaxed max-w-2xl mx-auto">
-            Let our senior travel designers weave {destination.name} into a custom private circuit with guaranteed suite allocations and dedicated chauffeur escort.
+            Let our travel designers weave {destination.name} into a custom private circuit with guaranteed suite allocations and private transport.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href={`/bespoke-planner?destination=${destination.slug}`}>

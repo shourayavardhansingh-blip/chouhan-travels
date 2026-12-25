@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { DESTINATIONS, TOURS } from "@/data/seedData";
+import { DESTINATIONS, TOURS, BLOG_POSTS } from "@/data/seedData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://chouhantravels.com";
@@ -96,6 +96,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/photo-credits`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
   ];
 
   // Dynamic destination routes
@@ -114,5 +120,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...destinationRoutes, ...tourRoutes];
+  // Dynamic travel guide routes
+  const guideRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
+    url: `${baseUrl}/planning-guide/${p.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...destinationRoutes, ...tourRoutes, ...guideRoutes];
 }

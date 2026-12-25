@@ -197,7 +197,7 @@ export function RouteBuilderHelper({
             {calculation.segments.length > 0 && (
               <div className="space-y-2 pt-2">
                 <span className="text-[11px] uppercase tracking-wider text-charcoal font-semibold font-sans block">
-                  Private Chauffeur Transfer Breakdown:
+                  Private Vehicle Transfer Breakdown:
                 </span>
                 <div className="space-y-2">
                   {calculation.segments.map((seg, idx) => (

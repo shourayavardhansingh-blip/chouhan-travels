@@ -87,7 +87,6 @@ export default function ReviewsPage() {
               >
                 <Award className="w-6 h-6 text-gold-dark mx-auto" />
                 <h3 className="font-serif text-base text-indigo font-semibold">
-                  {showPlaceholders ? "[PLACEHOLDER] " : ""}
                   {c.title}
                 </h3>
                 <span className="text-[11px] text-terracotta font-sans font-medium block">
@@ -140,7 +139,6 @@ export default function ReviewsPage() {
               <div className="pt-4 border-t border-jali/50 space-y-1 font-sans">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-xs text-indigo">
-                    {showPlaceholders ? "[PLACEHOLDER] " : ""}
                     {review.authorName}
                   </span>
                   <span className="text-[10px] uppercase tracking-wider text-charcoal/70">

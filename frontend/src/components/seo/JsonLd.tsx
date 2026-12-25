@@ -1,22 +1,25 @@
 import React from "react";
 import { Tour, Destination } from "@/types/content";
+import { siteConfig } from "@/data/siteConfig";
 
 export function TravelAgencyJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    name: "Chouhan Travels",
+    name: siteConfig.name,
     description:
       "Ultra-luxury private tour operator specializing in bespoke journeys across Delhi, Agra, and Rajasthan for American and European travelers.",
-    url: "https://chouhantravels.com",
-    telephone: "+1-800-555-0199",
+    url: siteConfig.url,
+    telephone: siteConfig.phone,
+    email: siteConfig.email,
     priceRange: "$$$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Diplomatic Enclave, Chanakyapuri",
-      addressLocality: "New Delhi",
-      postalCode: "110021",
-      addressCountry: "IN",
+      streetAddress: siteConfig.address.streetAddress,
+      addressLocality: siteConfig.address.addressLocality,
+      addressRegion: siteConfig.address.addressRegion,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.addressCountry,
     },
     areaServed: [
       { "@type": "AdministrativeArea", name: "Delhi" },
@@ -24,8 +27,8 @@ export function TravelAgencyJsonLd() {
       { "@type": "State", name: "Rajasthan" },
     ],
     sameAs: [
-      "https://facebook.com/chouhantravels",
-      "https://instagram.com/chouhantravels",
+      siteConfig.social.instagram,
+      siteConfig.social.linkedin,
     ],
   };
 
@@ -46,8 +49,8 @@ export function TouristTripJsonLd({ tour }: { tour: Tour }) {
     touristType: ["High-Net-Worth Individuals", "Private Couples", "Families"],
     offers: {
       "@type": "Offer",
-      price: tour.fromPrice.USD,
-      priceCurrency: "USD",
+      price: tour.fromPrice.INR,
+      priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       validFrom: "2026-01-01",
     },

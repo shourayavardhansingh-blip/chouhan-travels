@@ -43,7 +43,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Full names, passport details, and dates of birth for palace hotel registration and monument clearances.</li>
-              <li>Flight schedules for T3 tarmac aerobridge meet-and-greet protocol.</li>
+              <li>Flight schedules for airport arrival and departure transfers.</li>
               <li>Dietary, health, and medical preferences to brief private dining chefs and our on-call medical network.</li>
             </ul>
           </div>
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           <div className="space-y-2">
             <h2 className="text-xl font-serif text-indigo font-medium">3. Your Rights Under GDPR &amp; DPDP</h2>
             <p>
-              You have the right to request access to, rectification of, or permanent erasure of your personal data held by Chouhan Travels at any time by contacting privacy@chouhantravels.com.
+              You have the right to request access to, rectification of, or permanent erasure of your personal data held by Chouhan Travels at any time by contacting ChouhanTravelsraj@gmail.com.
             </p>
           </div>
         </div>

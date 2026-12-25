@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { TravelCurrency } from "@/types/content";
 import { useCurrency } from "@/context/CurrencyContext";
+import { siteConfig } from "@/data/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { MegaMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
@@ -58,7 +59,7 @@ export function Header({
           <div className="flex items-center justify-between md:justify-end w-full md:w-auto gap-3 sm:gap-5">
             <div className="flex items-center gap-3 sm:gap-4">
               <a
-                href="https://wa.me/919829000000?text=Hello%20Chouhan%20Travels"
+                href={`${siteConfig.whatsappLink}?text=Hello%20Chouhan%20Travels`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:text-gold transition-colors whitespace-nowrap"
@@ -69,19 +70,19 @@ export function Header({
               </a>
 
               <a
-                href="tel:+18005550199"
+                href={`tel:${siteConfig.phoneTel}`}
                 className="flex items-center gap-1.5 hover:text-gold transition-colors whitespace-nowrap"
                 aria-label="Specialist Phone Call"
               >
                 <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span className="hidden sm:inline text-[10px] sm:text-[11px]">US/UK: +1 (800) 555-0199</span>
+                <span className="hidden sm:inline text-[10px] sm:text-[11px]">{siteConfig.phoneDisplay}</span>
                 <span className="inline sm:hidden text-[10px]">Call</span>
               </a>
             </div>
 
             {/* Currency Selector */}
             <div className="flex items-center gap-1 border-l border-jali/30 pl-2.5 sm:pl-4">
-              {(["USD", "EUR", "GBP", "INR"] as TravelCurrency[]).map((c) => (
+              {(["INR", "USD", "EUR", "GBP"] as TravelCurrency[]).map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -119,6 +120,9 @@ export function Header({
             </span>
             <span className="text-xl sm:text-2xl md:text-3xl font-serif font-medium text-indigo tracking-tight group-hover:text-terracotta transition-colors whitespace-nowrap">
               Chouhan Travels
+            </span>
+            <span className="text-[11px] sm:text-xs font-serif font-normal text-black leading-tight mt-0.5 whitespace-nowrap">
+              Every Journey Has a <strong className="font-bold text-black">Route</strong>.
             </span>
           </Link>
 
@@ -192,7 +196,7 @@ export function Header({
           {/* Mobile Action Icons + Hamburger Button */}
           <div className="flex items-center gap-2 lg:hidden shrink-0">
             <a
-              href="https://wa.me/919829000000?text=Hello%20Chouhan%20Travels"
+              href={`${siteConfig.whatsappLink}?text=Hello%20Chouhan%20Travels`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 flex items-center justify-center rounded-palace border border-jali/80 text-emerald-600 hover:text-emerald-700 hover:border-emerald-400 focus:outline-none transition-colors"

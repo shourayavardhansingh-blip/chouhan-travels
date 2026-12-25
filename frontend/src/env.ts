@@ -25,7 +25,7 @@ const envSchema = z.object({
   CONTACT_NOTIFICATION_EMAIL: z
     .string()
     .email()
-    .default("concierge@chouhantravels.com"),
+    .default("ChouhanTravelsraj@gmail.com"),
 
   // Maps
   NEXT_PUBLIC_MAPBOX_TOKEN: z.string().default("pk.PLACEHOLDER"),

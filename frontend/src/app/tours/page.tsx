@@ -5,7 +5,7 @@ import ToursClient from "./ToursClient";
 export const metadata: Metadata = {
   title: "Curated Tours & Circuits | Chouhan Travels | Delhi, Agra & Rajasthan",
   description:
-    "Discover private, hand-crafted itineraries across Delhi, Agra, and Rajasthan. Bespoke palace stays, dedicated luxury chauffeurs, and unhurried pacing.",
+    "Discover private, hand-crafted itineraries across Delhi, Agra, and Rajasthan. Bespoke palace stays, comfortable private transport, and unhurried pacing.",
 };
 
 export default function ToursPage() {

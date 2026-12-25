@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -93,7 +94,21 @@ export default function TourDetailPage({ params }: TourPageProps) {
       <TouristTripJsonLd tour={tour} />
       {/* 1. HERO SECTION */}
       <section className="bg-gradient-to-b from-[#0B121A] via-[#162333] to-[#251A18] text-marble py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#2C3B4E] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto space-y-6">
+        {tour.heroImage && !tour.heroImage.endsWith(".svg") && (
+          <>
+            <Image
+              src={tour.heroImage}
+              alt={tour.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/85 z-[1]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B121A] via-black/40 to-transparent z-[1]" />
+          </>
+        )}
+        <div className="relative z-10 max-w-7xl mx-auto space-y-6">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -230,6 +245,9 @@ export default function TourDetailPage({ params }: TourPageProps) {
               <InclusionsExclusions
                 signatureInclusions={tour.signatureInclusions}
                 standardExclusions={tour.standardExclusions}
+                wildlifeDisclaimer={tour.wildlifeDisclaimer}
+                monumentNotes={tour.monumentNotes}
+                bookingTerms={tour.bookingTerms}
               />
             </div>
 
@@ -305,7 +323,7 @@ export default function TourDetailPage({ params }: TourPageProps) {
             Ready to Experience {tour.title}?
           </h2>
           <p className="text-xs sm:text-base text-marble/85 font-sans leading-relaxed max-w-xl mx-auto">
-            Our Senior Travel Designers will customize this circuit to your preferred dates, party size, and palace suite categories.
+            Our travel team will customize this circuit to your preferred dates, party size, and accommodation preferences.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href={`/bespoke-planner?tour=${tour.slug}`}>

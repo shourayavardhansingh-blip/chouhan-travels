@@ -5,38 +5,39 @@ import { showPlaceholders } from "@/env";
 interface InclusionsExclusionsProps {
   signatureInclusions: string[];
   standardExclusions: string[];
+  wildlifeDisclaimer?: string;
+  monumentNotes?: string[];
+  bookingTerms?: {
+    occupancy?: string;
+    validity?: string;
+    taxes?: string;
+    cancellationPolicy?: string;
+  };
 }
 
 export function InclusionsExclusions({
   signatureInclusions,
   standardExclusions,
+  wildlifeDisclaimer,
+  monumentNotes,
+  bookingTerms,
 }: InclusionsExclusionsProps) {
   // Guaranteed operational standards
   const coreGuarantees = [
     {
-      title: "VIP T3 Aerobridge Meet & Greet",
-      desc: "Dedicated handler meets your party at the aircraft door at Delhi IGI Airport, expedites customs, and escorts to waiting cruiser.",
-      placeholder: true,
-    },
-    {
-      title: "Dedicated Luxury Cruiser & Vetted Chauffeur",
-      desc: "Same Mercedes / Toyota Vellfire cruiser and executive English-speaking chauffeur throughout your entire itinerary.",
+      title: "Vehicle & Bottled Water",
+      desc: "Private air-conditioned vehicle with dedicated driver, including bottled drinking water in the vehicle throughout your trip.",
       placeholder: false,
     },
     {
-      title: "Sealed Glass Mineral Water Guarantee",
-      desc: "Unlimited commercially sealed bottled mineral water, chilled hand towels, and sanitization protocols inside vehicle at all times.",
-      placeholder: true,
-    },
-    {
-      title: "Private Senior Historians & Fast-Track Entry",
-      desc: "All monument entries pre-cleared with private government-certified senior historians. Zero public queues.",
+      title: "Experienced Local Guides",
+      desc: "Experienced local guides at the main monuments and cultural landmarks.",
       placeholder: false,
     },
     {
-      title: "24/7 Concierge & Doctor-on-Call Network",
-      desc: "Direct WhatsApp concierge hotline to your designated travel designer and written MoUs with private healthcare networks.",
-      placeholder: true,
+      title: "Trip Assistance",
+      desc: "Support via phone and WhatsApp during your trip from our dedicated ground team.",
+      placeholder: false,
     },
   ];
 
@@ -47,7 +48,7 @@ export function InclusionsExclusions({
         <div className="p-6 rounded-palace-lg bg-marble border-2 border-gold/40 shadow-palace-sm space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] uppercase tracking-widest text-gold-dark font-semibold font-sans">
-              The Chouhan Standard
+              What&apos;s Included
             </span>
             <h3 className="text-xl sm:text-2xl font-serif text-indigo">
               What Is Included
@@ -60,7 +61,7 @@ export function InclusionsExclusions({
           {/* Operational Guarantees */}
           <div className="space-y-3 pt-2 border-t border-jali/60">
             <span className="text-[11px] font-semibold text-indigo uppercase tracking-wider font-sans block">
-              Core Sanctuary Guarantees:
+              Standard Inclusions:
             </span>
             <ul className="space-y-2.5">
               {coreGuarantees.map((g, idx) => (
@@ -70,7 +71,6 @@ export function InclusionsExclusions({
                   </div>
                   <div>
                     <span className="font-semibold text-indigo">
-                      {showPlaceholders && g.placeholder ? "[PLACEHOLDER] " : ""}
                       {g.title}:
                     </span>{" "}
                     <span className="text-charcoal leading-relaxed">{g.desc}</span>
@@ -155,7 +155,7 @@ export function InclusionsExclusions({
                   <X className="w-3 h-3" />
                 </div>
                 <div>
-                  <span className="font-semibold text-indigo">Discretionary Chauffeur &amp; Guide Gratuities:</span>{" "}
+                  <span className="font-semibold text-indigo">Discretionary Driver &amp; Guide Gratuities:</span>{" "}
                   <span className="text-charcoal">
                     Tips are at your full discretion. A comprehensive tipping envelope guide is included in your private welcome pack.
                   </span>
@@ -171,6 +171,50 @@ export function InclusionsExclusions({
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Disclaimers & Important Notices */}
+      {(wildlifeDisclaimer || (monumentNotes && monumentNotes.length > 0)) && (
+        <div className="space-y-3 pt-2">
+          {wildlifeDisclaimer && (
+            <div className="p-4 rounded-palace bg-amber-50/80 border border-amber-200 text-xs font-sans text-amber-900 leading-relaxed flex items-start gap-2.5">
+              <span className="font-bold shrink-0">Wildlife Notice:</span>
+              <span>{wildlifeDisclaimer}</span>
+            </div>
+          )}
+
+          {monumentNotes && monumentNotes.map((note, idx) => (
+            <div key={idx} className="p-4 rounded-palace bg-blue-50/80 border border-blue-200 text-xs font-sans text-blue-900 leading-relaxed flex items-start gap-2.5">
+              <span className="font-bold shrink-0">Monument Notice:</span>
+              <span>{note}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Booking Terms & Information */}
+      <div className="p-5 rounded-palace bg-haveli border border-jali/60 space-y-2 text-xs font-sans text-charcoal">
+        <h4 className="text-[11px] font-semibold text-indigo uppercase tracking-wider font-sans">
+          Standard Booking Information:
+        </h4>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+          <div>
+            <span className="font-semibold text-indigo">Occupancy Basis:</span>{" "}
+            <span>{bookingTerms?.occupancy || "Starting rates based on double / twin-share occupancy."}</span>
+          </div>
+          <div>
+            <span className="font-semibold text-indigo">Price Validity:</span>{" "}
+            <span>{bookingTerms?.validity || "Rates valid for the travel dates quoted in your proposal."}</span>
+          </div>
+          <div>
+            <span className="font-semibold text-indigo">Taxes &amp; Levies:</span>{" "}
+            <span>{bookingTerms?.taxes || "Applicable taxes as per prevailing government rules, confirmed in your proposal."}</span>
+          </div>
+          <div>
+            <span className="font-semibold text-indigo">Deposit &amp; Cancellation:</span>{" "}
+            <span>{bookingTerms?.cancellationPolicy || "Deposit required to confirm bookings; balance due prior to arrival. Full cancellation terms provided in official proposal."}</span>
           </div>
         </div>
       </div>

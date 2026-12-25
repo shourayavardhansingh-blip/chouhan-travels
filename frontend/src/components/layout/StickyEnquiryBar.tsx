@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { siteConfig } from "@/data/siteConfig";
 import { MessageCircle, Sparkles } from "lucide-react";
 
 export function StickyEnquiryBar() {
@@ -12,7 +13,7 @@ export function StickyEnquiryBar() {
     >
       <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto w-full">
         <a
-          href="https://wa.me/919829000000?text=Hello%20Chouhan%20Travels%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20tour"
+          href={`${siteConfig.whatsappLink}?text=Hello%20Chouhan%20Travels%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20tour`}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-palace bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold shadow-xs transition-colors hover:bg-emerald-100"

@@ -7,6 +7,7 @@ import { StepInterestsStyle } from "./StepInterestsStyle";
 import { StepAccommodationsBudget } from "./StepAccommodationsBudget";
 import { StepContactPreferences } from "./StepContactPreferences";
 import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/data/siteConfig";
 import { TravelTheme, TourPace } from "@/types/content";
 import { CheckCircle2, MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -174,13 +175,13 @@ export function MultiStepPlanner() {
             <span>Next Steps with Your Travel Designer:</span>
           </div>
           <p className="leading-relaxed">
-            A Senior Rajasthan Travel Designer in your timezone (<strong>{timezone}</strong>) will assemble a bespoke circuit draft with verified suite inventory and private chauffeur allocations.
+            A travel designer in your timezone (<strong>{timezone}</strong>) will assemble a bespoke circuit draft with verified hotel availability and private transport arrangements.
           </p>
         </div>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href={`https://wa.me/919829000000?text=${whatsappText}`}
+            href={`${siteConfig.whatsappLink}?text=${whatsappText}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto"

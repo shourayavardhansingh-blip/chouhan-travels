@@ -45,7 +45,7 @@ export default function HomePage() {
             >
               <Sparkles className="w-3.5 h-3.5 text-gold shrink-0" />
               <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-wider text-gold-light text-center leading-normal">
-                {showPlaceholders ? "[PLACEHOLDER] " : ""}Royal Host of Rajasthan &amp; The Golden Triangle
+                Royal Host of Rajasthan &amp; The Golden Triangle
               </span>
             </div>
           </MotionWrapper>
@@ -105,10 +105,10 @@ export default function HomePage() {
               <div className="flex flex-col items-center justify-center p-3 rounded-palace bg-white/5 backdrop-blur-sm border border-white/10 space-y-1 shadow-2xs">
                 <ShieldCheck className="w-4 h-4 text-sage-light shrink-0" />
                 <span className="text-xs font-semibold text-marble block">
-                  Sanctuary Arrival
+                  Seamless Arrival
                 </span>
                 <span className="text-[11px] text-marble/75 block leading-tight">
-                  {showPlaceholders ? "[PLACEHOLDER] " : ""}T3 VIP Meet &amp; Tarmac Assist
+                  Airport arrival transfer &amp; hotel check-in
                 </span>
               </div>
 
@@ -118,7 +118,7 @@ export default function HomePage() {
                   The Purity Standard
                 </span>
                 <span className="text-[11px] text-marble/75 block leading-tight">
-                  {showPlaceholders ? "[PLACEHOLDER] " : ""}Sealed Mineral Water &amp; Audited Food
+                  Bottled Drinking Water &amp; Audited Food
                 </span>
               </div>
 
@@ -128,7 +128,7 @@ export default function HomePage() {
                   Unhurried Pacing
                 </span>
                 <span className="text-[11px] text-marble/75 block leading-tight">
-                  Multi-night stays &amp; private cruisers
+                  Multi-night stays &amp; relaxed pacing
                 </span>
               </div>
 
@@ -157,7 +157,7 @@ export default function HomePage() {
               Signature Rajasthan Circuits
             </h2>
             <p className="text-sm text-charcoal max-w-xl">
-              Each itinerary is hand-crafted with unhurried rhythm, iconic palace suites, and dedicated private chauffeurs.
+              Each itinerary is hand-crafted with unhurried rhythm, iconic palace suites, and comfortable private transport.
             </p>
           </div>
           <Link href="/tours">
@@ -246,11 +246,11 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                    <span><strong>Dedicated Luxury Cruiser:</strong> Same private chauffeur, sanitized vehicle, and unlimited sealed glass mineral water throughout.</span>
+                    <span><strong>Comfortable Private Transport:</strong> Dedicated air-conditioned vehicle with bottled drinking water.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                    <span><strong>Sanctuary Health Protocols:</strong> Medically audited dining partners and 24/7 on-call English-speaking physician network.</span>
+                    <span><strong>Guest Care Standards:</strong> Medically audited dining partners and phone &amp; WhatsApp trip support.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
@@ -284,7 +284,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <XCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                    <span><strong>No Verified Hygiene Audits:</strong> Unchecked roadside meals and absence of dedicated health liaisons.</span>
+                    <span><strong>No Verified Hygiene Audits:</strong> Unchecked roadside meals and absence of verified health standards.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <XCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
@@ -407,14 +407,14 @@ export default function HomePage() {
               <Star key={i} className="w-4 h-4 fill-gold text-gold" />
             ))}
             <span className="text-xs font-semibold text-indigo ml-2 font-sans">
-              {showPlaceholders ? "[PLACEHOLDER] " : ""}4.9 / 5.0 Rating
+              4.9 / 5.0 Rating
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-indigo">
             Words from Our Discerning Guests
           </h2>
           <p className="text-xs text-charcoal font-sans">
-            {showPlaceholders ? "[PLACEHOLDER] " : ""}Verified reviews from international travelers visiting India with Chouhan Travels.
+            Verified reviews from international travelers visiting India with Chouhan Travels.
           </p>
         </div>
 
@@ -467,7 +467,7 @@ export default function HomePage() {
             Begin the Conversation
           </h2>
           <p className="text-sm text-marble/80 max-w-xl mx-auto font-sans leading-relaxed">
-            Speak directly with a senior Rajasthan travel designer in your own time zone (US Eastern, Pacific, UK GMT, or Central European Time).
+            Speak directly with our travel design team in your own time zone (US Eastern, Pacific, UK GMT, or Central European Time).
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link href="/bespoke-planner">

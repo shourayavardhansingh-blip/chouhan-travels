@@ -11,7 +11,7 @@ import { ServiceableRegion } from "@/types/content";
 export const metadata: Metadata = {
   title: "Destinations | Chouhan Travels | Delhi, Agra & Rajasthan",
   description:
-    "Explore our curated footprint across Delhi, Agra, and the 5 cultural regions of Rajasthan. Bespoke private luxury journeys with dedicated chauffeurs and royal palace suites.",
+    "Explore our curated footprint across Delhi, Agra, and the 5 cultural regions of Rajasthan. Bespoke private luxury journeys with seamless private transfers and royal palace suites.",
 };
 
 const REGIONS: { id: ServiceableRegion | "all"; label: string; count: number }[] = [
@@ -117,7 +117,7 @@ export default function DestinationsIndexPage() {
                 The Imperial Golden Triangle
               </h2>
               <p className="text-xs sm:text-sm text-marble/80 leading-relaxed font-sans">
-                Delhi, Agra, and Jaipur. The quintessential introduction for first-time visitors, executed with VIP airport tarmac protocol, sunrise Taj Mahal viewing, and private palace suites.
+                Delhi, Agra, and Jaipur. The quintessential introduction for first-time visitors, executed with seamless arrival transfers, sunrise Taj Mahal viewing, and private palace suites.
               </p>
             </div>
             <div className="pt-6">

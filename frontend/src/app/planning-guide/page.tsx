@@ -64,7 +64,7 @@ export default function PlanningGuidePage() {
           {BLOG_POSTS.map((post) => (
             <article
               key={post.id}
-              className="p-6 rounded-palace bg-marble border border-jali/70 shadow-palace-sm space-y-4 flex flex-col justify-between hover:border-gold/50 transition-colors"
+              className="group relative p-6 rounded-palace bg-marble border border-jali/70 shadow-palace-sm space-y-4 flex flex-col justify-between hover:border-gold/50 hover:shadow-palace-md transition-all"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -77,7 +77,7 @@ export default function PlanningGuidePage() {
                   </span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-serif text-indigo font-medium leading-snug">
+                <h3 className="text-lg sm:text-xl font-serif text-indigo group-hover:text-terracotta font-medium leading-snug transition-colors">
                   {post.title}
                 </h3>
 
@@ -88,14 +88,17 @@ export default function PlanningGuidePage() {
 
               <div className="pt-4 border-t border-jali/50 flex items-center justify-between text-xs font-sans">
                 <span className="text-charcoal/80">By {post.authorName}</span>
-                <Link
-                  href="/bespoke-planner"
-                  className="font-semibold text-terracotta hover:underline flex items-center gap-1"
-                >
-                  <span>Ask a Question</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <span className="font-semibold text-terracotta group-hover:underline flex items-center gap-1">
+                  <span>Read Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
               </div>
+
+              <Link
+                href={`/planning-guide/${post.slug}`}
+                className="absolute inset-0 z-10"
+                aria-label={`Read ${post.title}`}
+              />
             </article>
           ))}
         </div>

@@ -28,7 +28,7 @@ const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined
 const STORAGE_KEY = "chouhan_currency_preference";
 
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
-  const [currency, setCurrencyState] = useState<TravelCurrency>("USD");
+  const [currency, setCurrencyState] = useState<TravelCurrency>("INR");
   const [isHydrated, setIsHydrated] = useState(false);
 
   // Read saved preference on mount to avoid server/client hydration mismatch
@@ -86,7 +86,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     convertPrice,
     formatPrice,
     convertAndFormat,
-    symbol: CURRENCY_SYMBOLS[currency] || "$",
+    symbol: CURRENCY_SYMBOLS[currency] || "₹",
   };
 
   return (

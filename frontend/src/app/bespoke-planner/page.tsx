@@ -2,12 +2,13 @@ import React, { Suspense } from "react";
 import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MultiStepPlanner } from "@/components/planner/MultiStepPlanner";
+import { siteConfig } from "@/data/siteConfig";
 import { Sparkles, ShieldCheck, Clock, Phone, MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Bespoke Journey Planner | Chouhan Travels",
   description:
-    "Design your tailored private journey across Delhi, Agra, and Rajasthan. Customized private palace suites, dedicated luxury cruisers, and 24-hour proposal turnaround.",
+    "Design your tailored private journey across Delhi, Agra, and Rajasthan. Customized private palace suites, comfortable private transport, and 24-hour proposal turnaround.",
 };
 
 export default function BespokePlannerPage() {
@@ -36,7 +37,7 @@ export default function BespokePlannerPage() {
             </h1>
 
             <p className="text-xs sm:text-base text-marble/85 font-sans leading-relaxed font-light max-w-2xl mx-auto">
-              Share your preferred rhythm, dates, and interests. Our Senior Rajasthan Travel Designers will assemble a custom itinerary proposal with guaranteed palace allocations within 24 hours.
+              Share your preferred rhythm, dates, and interests. Our travel design team will assemble a tailored itinerary proposal with confirmed hotel options within 24 hours.
             </p>
           </div>
 
@@ -85,21 +86,21 @@ export default function BespokePlannerPage() {
           </h3>
           <div className="pt-2 flex items-center justify-center gap-6">
             <a
-              href="https://wa.me/919829000000?text=Hello%20Chouhan%20Travels"
+              href={`${siteConfig.whatsappLink}?text=Hello%20Chouhan%20Travels`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-emerald-700 hover:underline font-semibold"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Direct</span>
+              <span>WhatsApp: {siteConfig.whatsapp}</span>
             </a>
             <span className="text-charcoal/40">&bull;</span>
             <a
-              href="tel:+18005550199"
+              href={`tel:${siteConfig.phoneTel}`}
               className="flex items-center gap-1.5 text-indigo hover:text-gold-dark font-semibold"
             >
               <Phone className="w-4 h-4 text-gold-dark" />
-              <span>US/Europe Toll-Free: +1 (800) 555-0199</span>
+              <span>Direct: {siteConfig.phoneDisplay}</span>
             </a>
           </div>
         </div>

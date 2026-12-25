@@ -62,7 +62,7 @@ export default function RouteBuilderPage() {
             </h1>
 
             <p className="text-xs sm:text-base text-marble/85 font-sans leading-relaxed font-light">
-              Select any sequence of imperial cities, lakeside palaces, and wilderness sanctuaries across Delhi, Agra, and Rajasthan. Our route engine calculates road distances, private chauffeur driving hours, and recommended sanctuary nights.
+              Select any sequence of imperial cities, lakeside palaces, and wilderness sanctuaries across Delhi, Agra, and Rajasthan. Our route engine calculates road distances, estimated driving hours, and recommended sanctuary nights.
             </p>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function RouteBuilderPage() {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
                 <span>
-                  <strong>Private Sovereign Fleet:</strong> Mercedes E-Class, Toyota Vellfire, and luxury Innova cruisers with unlimited sealed mineral water.
+                  <strong>Private Sovereign Fleet:</strong> Mercedes E-Class, Toyota Vellfire, and luxury Innova vehicles with unlimited sealed mineral water.
                 </span>
               </div>
             </div>

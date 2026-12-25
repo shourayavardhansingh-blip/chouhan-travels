@@ -13,7 +13,7 @@ import { showPlaceholders } from "@/env";
 export const metadata: Metadata = {
   title: "The Golden Triangle | Delhi, Agra & Jaipur | Chouhan Travels",
   description:
-    "Private luxury journeys through the Imperial Golden Triangle: Delhi, Agra, and Jaipur. T3 VIP meet & greet, sunrise Taj Mahal viewing, and iconic palace suites.",
+    "Private luxury journeys through the Imperial Golden Triangle: Delhi, Agra, and Jaipur. Sunrise Taj Mahal viewing, private palace suites, and curated heritage walks.",
 };
 
 export default function GoldenTriangleHubPage() {
@@ -39,7 +39,7 @@ export default function GoldenTriangleHubPage() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-gold-light text-xs font-semibold uppercase tracking-wider font-sans">
               <Sparkles className="w-3.5 h-3.5 text-gold" />
-              <span>{showPlaceholders ? "[PLACEHOLDER] " : ""}The Imperial Triad</span>
+              <span>The Imperial Triad</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-marble font-normal tracking-tight">
@@ -48,7 +48,7 @@ export default function GoldenTriangleHubPage() {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-marble/85 font-sans leading-relaxed font-light">
-              India’s most celebrated cultural axis. Where Delhi’s imperial avenues give way to the marble poetry of the Taj Mahal and the sandstone majesty of the Pink City. Curated with private chauffeurs, sanitized luxury cruisers, and VIP protocol at every transition.
+              India’s most celebrated cultural axis. Where Delhi’s imperial avenues give way to the marble poetry of the Taj Mahal and the sandstone majesty of the Pink City. Curated with comfortable private transfers, unhurried pacing, and personal care at every transition.
             </p>
           </div>
 
@@ -131,9 +131,9 @@ export default function GoldenTriangleHubPage() {
               <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-indigo">
                 <Car className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-serif text-indigo">Expressway Chauffeured Cruisers</h3>
+              <h3 className="text-lg font-serif text-indigo">Comfortable Expressway Transfers</h3>
               <p className="text-xs text-charcoal leading-relaxed font-sans">
-                Dedicated luxury Toyota Vellfire or Innova Crysta cruisers equipped with sealed mineral water, onboard Wi-Fi, antiseptic wipes, and vetted executive chauffeurs.
+                Air-conditioned private vehicles equipped with sealed bottled water, refreshing hand towels, and experienced highway drivers.
               </p>
             </div>
 
@@ -151,7 +151,7 @@ export default function GoldenTriangleHubPage() {
               <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-indigo">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-serif text-indigo">Crowd-Free Timing</h3>
+              <h3 className="text-lg font-serif text-indigo">Optimal Timing</h3>
               <p className="text-xs text-charcoal leading-relaxed font-sans">
                 Private sunrise entry to the Taj Mahal before the gates open to tour coaches, and exclusive access to the private residential quarters of the Jaipur City Palace.
               </p>
